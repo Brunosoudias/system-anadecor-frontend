@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import defaultTheme from "tailwindcss/defaultTheme";
 
 const config: Config = {
   content: [
@@ -71,10 +72,54 @@ const config: Config = {
             950: "#1A1A1A",
           },
         },
+        cream: {
+          DEFAULT: "#FBF8F2",
+          100: "#FFFFFF",
+          200: "#FBF8F2",
+          300: "#F4EDE0",
+        },
+        ink: {
+          50: "#F7F5F2",
+          100: "#EDE8E1",
+          200: "#D8CFC2",
+          300: "#B7A996",
+          400: "#8F7C64",
+          500: "#6B5A46",
+          600: "#4F4133",
+          700: "#3A2F25",
+          800: "#2A221A",
+          900: "#211C16",
+        },
+        gold: {
+          50: "#FBF6EC",
+          100: "#F5E9CE",
+          200: "#EAD29D",
+          300: "#DEBB6F",
+          400: "#CDA352",
+          500: "#B98B3E",
+          600: "#9A7233",
+          700: "#7A5A29",
+          800: "#5C441F",
+          900: "#403017",
+        },
+        rose: {
+          50: "#FBF1F1",
+          100: "#F5DFE0",
+          200: "#E9BFC2",
+          300: "#DA9CA1",
+          400: "#C77A82",
+          500: "#B15C66",
+          600: "#8F4750",
+          700: "#6E363D",
+        },
       },
       fontFamily: {
         serif: ["var(--font-playfair)", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: [
+          "var(--font-inter)",
+          "var(--font-geist-sans)",
+          ...defaultTheme.fontFamily.sans,
+        ],
       },
       boxShadow: {
         card: "0 4px 24px rgba(51, 45, 43, 0.08)",

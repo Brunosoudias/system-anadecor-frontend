@@ -1,63 +1,73 @@
+import { Mail, MapPin, Phone } from "lucide-react";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import Button from "../components/ui/Button";
+import SectionHeading from "../components/ui/SectionHeading";
+
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-10">
-      <div className="w-full max-w-3xl bg-white rounded-2xl shadow-lg p-8">
-        {/* Título */}
-        <h1 className="text-3xl font-bold text-blue-700 text-center mb-6">
-          Entre em Contato
-        </h1>
-        <p className="text-center text-gray-600 mb-8">
-          Preencha o formulário abaixo e entraremos em contato o mais breve possível.
-        </p>
+    <>
+      <Header />
+      <div className="min-h-[calc(100vh-73px)] bg-cream-100 px-4 py-16">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading
+            kicker="Fale conosco"
+            title="Entre em Contato"
+            description="Preencha o formulário abaixo e entraremos em contato o mais breve possível."
+          />
 
-        {/* Formulário */}
-        <form className="space-y-6">
-          {/* Nome */}
-          <div>
-            <label className="block text-gray-700 font-medium mb-2">Nome</label>
-            <input
-              type="text"
-              placeholder="Digite seu nome"
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
+          <div className="rounded-2xl border border-ink-900/10 bg-cream-200 p-8 shadow-sm">
+            <form className="space-y-6">
+              <div>
+                <label className="mb-2 block font-medium text-ink-700">Nome</label>
+                <input
+                  type="text"
+                  placeholder="Digite seu nome"
+                  className="w-full rounded-xl border border-ink-900/15 px-4 py-3 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-200"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block font-medium text-ink-700">Email</label>
+                <input
+                  type="email"
+                  placeholder="Digite seu email"
+                  className="w-full rounded-xl border border-ink-900/15 px-4 py-3 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-200"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block font-medium text-ink-700">Mensagem</label>
+                <textarea
+                  placeholder="Digite sua mensagem"
+                  rows={5}
+                  className="w-full resize-none rounded-xl border border-ink-900/15 px-4 py-3 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-200"
+                ></textarea>
+              </div>
+
+              <Button type="submit" className="w-full">
+                Enviar
+              </Button>
+            </form>
           </div>
 
-          {/* Email */}
-          <div>
-            <label className="block text-gray-700 font-medium mb-2">Email</label>
-            <input
-              type="email"
-              placeholder="Digite seu email"
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
+          <div className="mt-10 flex flex-col items-center gap-2 text-center text-ink-600">
+            <p className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-gold-600" />
+              Endereço: Rua Exemplo, 123 - São Paulo, SP
+            </p>
+            <p className="flex items-center gap-2">
+              <Phone className="h-4 w-4 text-gold-600" />
+              Telefone: (61) 99000-9999
+            </p>
+            <p className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-gold-600" />
+              Email: anadecor.financeiro@gmail.com
+            </p>
           </div>
-
-          {/* Mensagem */}
-          <div>
-            <label className="block text-gray-800 font-medium mb-2">Mensagem</label>
-            <textarea
-              placeholder="Digite sua mensagem"
-              rows={5}
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
-            ></textarea>
-          </div>
-
-          {/* Botão */}
-          <button
-            type="submit"
-            className="w-full bg-blue-800 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors"
-          >
-            Enviar
-          </button>
-        </form>
+        </div>
       </div>
-
-      {/* Informações de contato */}
-      <div className="mt-10 text-center">
-        <p className="text-gray-700 font-medium">📍 Endereço: Rua Exemplo, 123 - São Paulo, SP</p>
-        <p className="text-gray-700 font-medium">📞 Telefone: (61) 99000-9999</p>
-        <p className="text-gray-700 font-medium">📧 Email: anadecor.financeiro@gmail.com</p>
-      </div>
-    </div>
+      <Footer />
+    </>
   );
 }

@@ -14,14 +14,26 @@
   --brand-footer: #eae7e4;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
+::selection {
+  background-color: #ead29d;
+  color: #211c16;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
   }
 }
